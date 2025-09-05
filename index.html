@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>헬로월드 - 코딩 동아리</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 스타일 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', 'Source Code Pro', monospace, sans-serif;
+        }
+        
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #00cec9;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --header-bg: #1a1a2e;
+        }
+        
+        body {
+            background-color: #0f0f1b;
+            color: #e0e0e0;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 로그인 창 스타일 */
+        .login-bar {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 10px 0;
+            text-align: right;
+            border-bottom: 1px solid rgba(162, 155, 254, 0.2);
+        }
+        
+        .login-form {
+            display: inline-flex;
+            gap: 10px;
+        }
+        
+        .login-form input {
+            padding: 8px 12px;
+            border: 1px solid var(--secondary);
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .login-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .login-form button {
+            padding: 8px 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-form button:hover {
+            background-color: var(--accent);
+        }
+        
+        /* 헤더 스타일 */
+        header {
+            background: linear-gradient(135deg, var(--header-bg) 0%, #16213e 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "</>";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: var(--accent);
+            font-family: 'Source Code Pro', monospace;
+            opacity: 0.7;
+        }
+        
+        header::after {
+            content: "HelloWorld();";
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-family: 'Source Code Pro', monospace;
+            opacity: 0.7;
+        }
+        
+        .club-info {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .club-info h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-family: 'Source Code Pro', monospace;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 206, 201, 0.5);
+        }
+        
+        .club-info p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--light);
+        }
+        
+        .typing-text {
+            font-family: 'Source Code Pro', monospace;
+            color: var(--secondary);
+            border-right: 2px solid var(--secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+            max-width: 530px;
+            margin: 20px auto;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--secondary) }
+        }
+        
+        /* 네비게이션 스타일 */
+        nav {
+            background-color: rgba(26, 26, 46, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-item > a {
+            display: block;
+            padding: 16px 24px;
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Source Code Pro', monospace;
+        }
+        
+        .nav-item > a:hover {
+            background-color: rgba(108, 92, 231, 0.2);
+            color: var(--accent);
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: rgba(45, 52, 54, 0.95);
+            min-width: 200px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(162, 155, 254, 0.2);
+        }
+        
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* 콘텐츠 섹션 스타일 */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-family: 'Source Code Pro', monospace;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .section-title p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* 활동 내역 스타일 */
+        .activities {
+            background-color: rgba(26, 26, 46, 0.5);
+        }
+        
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .activity-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .activity-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .activity-card:hover .activity-image img {
+            transform: scale(1.1);
+        }
+        
+        .activity-content {
+            padding: 25px;
+        }
+        
+        .activity-content h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+        
+        /* 멤버 소개 스타일 */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .member-card {
+            text-align: center;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 25px auto 15px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            background-color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 3rem;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-info h3 {
+            margin-bottom: 5px;
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+        
+        .member-role {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        /* 코드 스니펫 스타일 */
+        .code-snippet {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            overflow-x: auto;
+            font-family: 'Source Code Pro', monospace;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .code-snippet code {
+            color: #d4d4d4;
+            line-height: 1.5;
+        }
+        
+        .code-comment { color: #6a9955; }
+        .code-keyword { color: #c586c0; }
+        .code-function { color: #dcdcaa; }
+        .code-var { color: #9cdcfe; }
+        .code-string { color: #ce9178; }
+        
+        /* 푸터 스타일 */
+        footer {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(162, 155, 254, 0.2);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        /* 반응형 스타일 */
+        @media (max-width: 768px) {
+            .login-form {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 20px;
+            }
+            
+            .login-form input, .login-form button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                box-shadow: none;
+                width: 100%;
+            }
+            
+            .nav-item:hover .dropdown {
+                display: block;
+            }
+            
+            .club-info h1 {
+                font-size: 2.2rem;
+            }
+            
+            .typing-text {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 로그인 창 -->
+    <div class="login-bar">
+        <div class="container">
+            <form class="login-form">
+                <input type="text" placeholder="아이디">
+                <input type="password" placeholder="비밀번호">
+                <button type="submit">로그인</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 헤더 -->
+    <header>
+        <div class="container">
+            <div class="club-info">
+                <h1>&lt;HelloWorld/&gt;</h1>
+                <p>함께 배우고 성장하는 개발자들의 모임</p>
+                <div class="typing-text">console.log("Welcome to HelloWorld Club!");</div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#">역사</a>
+                        <div class="dropdown">
+                            <a href="#">역대 부장 소개</a>
+                            <a href="#">동아리 역사</a>
+                            <a href="#">주요 연혁</a>
+                            <a href="#">명예의 전당</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#">동아리 활동</a>
+                        <div class="dropdown">
+                            <a href="#">정기 세미나</a>
+                            <a href="#">스터디 그룹</a>
+                            <a href="#">프로젝트</a>
+                            <a href="#">코딩 대회</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#">라온제나 작품</a>
+                        <div class="dropdown">
+                            <a href="#">2023년 작품</a>
+                            <a href="#">2022년 작품</a>
+                            <a href="#">2021년 작품</a>
+                            <a href="#">역대 수상작</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#">해커톤 캠프</a>
+                        <div class="dropdown">
+                            <a href="#">2023 해커톤</a>
+                            <a href="#">2022 해커톤</a>
+                            <a href="#">2021 해커톤</a>
+                            <a href="#">해커톤 갤러리</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#">역대 라온제나</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 동아리 소개 섹션 -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>동아리 소개</h2>
+                <p>헬로월드 동아리에 오신 것을 환영합니다</p>
+            </div>
+            <div class="about-content">
+                <div class="code-snippet">
+                    <code>
+                        <span class="code-keyword">class</span> <span class="code-function">HelloWorld</span> {<br>
+                        &nbsp;&nbsp;<span class="code-keyword">constructor</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.<span class="code-var">name</span> = <span class="code-string">"코딩 동아리 헬로월드"</span>;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.<span class="code-var">established</span> = <span class="code-string">"2015"</span>;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.<span class="code-var">members</span> = <span class="code-string">"150+"</span>;<br>
+                        &nbsp;&nbsp;}<br><br>
+                        &nbsp;&nbsp;<span class="code-function">introduce</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">`${this.name}는 ${this.established}년에 설립된 개발 동아리로, ${this.members}명의 회원이 함께 성장하고 있습니다.`</span>;<br>
+                        &nbsp;&nbsp;}<br>
+                        }<br><br>
+                        <span class="code-keyword">const</span> <span class="code-var">club</span> = <span class="code-keyword">new</span> <span class="code-function">HelloWorld</span>();<br>
+                        <span class="code-function">console</span>.<span class="code-function">log</span>(club.<span class="code-function">introduce</span>());<br>
+                        <span class="code-comment">// "코딩 동아리 헬로월드는 2015년에 설립된 개발 동아리로, 150+명의 회원이 함께 성장하고 있습니다."</span>
+                    </code>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 활동 내역 섹션 -->
+    <section class="section activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>주요 활동</h2>
+                <p>다양한 활동을 통해 실력을 키우고 있습니다</p>
+            </div>
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=700&q=80" alt="스터디 활동">
+                    </div>
+                    <div class="activity-content">
+                        <h3>주간 스터디</h3>
+                        <p>매주 정기적으로 진행되는 스터디 세션을 통해 새로운 기술을 배우고 지식을 공유합니다.</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=700&q=80" alt="프로젝트 활동">
+                    </div>
+                    <div class="activity-content">
+                        <h3>프로젝트 협업</h3>
+                        <p>다양한 아이디어를 실현하기 위해 팀을 구성하고 프로젝트를 함께 진행합니다.</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=700&q=80" alt="해커톤 활동">
+                    </div>
+                    <div class="activity-content">
+                        <h3>해커톤 참가</h3>
+                        <p>정기적으로 해커톤에 참가하여 제한된 시간 내에 창의적인 솔루션을 개발합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 멤버 소개 섹션 -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>역대 부장 소개</h2>
+                <p>헬로월드를 이끌어온 역대 부장들</p>
+            </div>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>김코딩</h3>
+                        <div class="member-role">8대 부장 (2023)</div>
+                        <p>풀스택 개발에 관심이 많으며, React와 Node.js를 주로 사용합니다.</p>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>이알고</h3>
+                        <div class="member-role">7대 부장 (2022)</div>
+                        <p>알고리즘 문제 해결에 능숙하며, Python과 C++를 주로 사용합니다.</p>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>박디비</h3>
+                        <div class="member-role">6대 부장 (2021)</div>
+                        <p>데이터베이스와 백엔드 개발에 특화되어 있습니다.</p>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>최안드</h3>
+                        <div class="member-role">5대 부장 (2020)</div>
+                        <p>모바일 앱 개발에 관심이 많으며, Android와 iOS 개발을 모두 할 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 라온제나 작품 섹션 -->
+    <section class="section activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>라온제나 작품</h2>
+                <p>헬로월드에서 제작한 우수한 라온제나 작품들</p>
+            </div>
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=700&q=80" alt="웹 프로젝트">
+                    </div>
+                    <div class="activity-content">
+                        <h3>AI 기반 추천 시스템</h3>
+                        <p>머신러닝을 활용한 맞춤형 콘텐츠 추천 시스템 (2023년 최우수상)</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=700&q=80" alt="모바일 앱">
+                    </div>
+                    <div class="activity-content">
+                        <h3>지능형 헬스케어 앱</h3>
+                        <p>사용자의 건강 데이터를 분석하여 개인 맞춤형 조언을 제공하는 앱 (2022년 우수상)</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=700&q=80" alt="게임 개발">
+                    </div>
+                    <div class="activity-content">
+                        <h3>가상 현실 교육 게임</h3>
+                        <p>VR 기술을 활용한 인터랙티브 교육용 게임 (2021년 혁신상)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p>© 2023 &lt;HelloWorld/&gt; 동아리. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 간단한 로그인 폼 처리
+        document.querySelector('.login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = this.querySelector('input[type="text"]').value;
+            const password = this.querySelector('input[type="password"]').value;
+            
+            if(username && password) {
+                alert('로그인이 시도되었습니다. 실제 구현에서는 백엔드와 연동해야 합니다.');
+                // 실제 구현에서는 AJAX를 사용해 서버와 통신
+            } else {
+                alert('아이디와 비밀번호를 입력해주세요.');
+            }
+        });
+
+        // 타자 효과를 위한 코드
+        const texts = [
+            'console.log("Welcome to HelloWorld Club!");',
+            'print("Hello, World!")',
+            'System.out.println("HelloWorld에 오신 것을 환영합니다!");',
+            'cout << "함께 성장하는 개발자 커뮤니티" << endl;'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        const typingElement = document.querySelector('.typing-text');
+        
+        function type() {
+            if (charIndex < texts[textIndex].length) {
+                typingElement.textContent += texts[textIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 100);
+            } else {
+                setTimeout(erase, 2000);
+            }
+        }
+        
+        function erase() {
+            if (charIndex > 0) {
+                typingElement.textContent = texts[textIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, 50);
+            } else {
+                textIndex = (textIndex + 1) % texts.length;
+                setTimeout(type, 500);
+            }
+        }
+        
+        // 페이지 로드 시 타자 효과 시작
+        window.addEventListener('load', () => {
+            setTimeout(type, 1000);
+        });
+    </script>
+</body>
+</html>
